@@ -264,7 +264,7 @@ let selectedSpotNames=[],spotSelectionStarted=false;
 function ratedGroup(s){return s.region.slice(0,2)}
 function ratedFiltered(){const filter=$('ratedFilter').value,category=$('ratedCategory').value,query=$('ratedSearch').value.trim().toLowerCase(),sort=$('ratedSort').value;let result=ratedSpots.filter(s=>(!$('ratedOnlyChosen').checked||selectedSpotNames.includes(s.n))&&(filter==='all'||ratedGroup(s)===filter)&&(category==='all'||s.category===category)&&(!query||[s.n,s.region,s.fact,s.title].some(x=>String(x).toLowerCase().includes(query))));if(sort==='region')result.sort((a,b)=>['道央','道北','道南','道东'].indexOf(ratedGroup(a))-['道央','道北','道南','道东'].indexOf(ratedGroup(b)));if(sort==='new')result.sort((a,b)=>Number(b.added)-Number(a.added));return result}
 function renderRated(){
- const items=ratedFiltered();
+ renderSpotSelectionBar();const items=ratedFiltered();
  $('ratedCount').textContent='显示 '+items.length+' / '+ratedSpots.length+' 个候选 · 已选 '+selectedSpotNames.length+' 个景点';
  $('ratedCards').innerHTML=items.map(s=>{
   const bases=stayBases.filter(b=>b.spots.includes(s.n)),place={name:s.n,lat:s.lat,lng:s.lng,query:s.q};
