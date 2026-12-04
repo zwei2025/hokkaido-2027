@@ -384,8 +384,8 @@ function renderStayCatalog(){
  $('stayScope').textContent=selectedRegions.length?'已选 '+selectedRegions.length+' 个住宿中心 · 当前显示 '+selected.length+' 个区域 / '+selected.reduce((n,b)=>n+idx(b.id).length,0)+' 家酒店（全库 '+hotels.length+' 家）':'尚未选中旅行区域，暂不展示酒店。';
  $('stayCards').innerHTML=selected.map(b=>'<article class="rated-card"><h3>'+b.name+'</h3><div class="guide-kicker">'+b.region+' · '+b.kind+' · '+idx(b.id).length+'家酒店</div><p><b>覆盖景点：</b>'+b.spots.join(' · ')+'</p><p>'+b.reason+'</p>'+idx(b.id).map(j=>{
  const m=stayHotelMeta[j-6],checked=Object.keys(quoteOverrides).filter(k=>Number(k.split('-')[1])===j).length;
- return '<div class="stay-hotel-row"><b>'+hotels[j][0]+'</b><small>'+(m?m.type+' · '+m.note:'原有核价候选，保留历史价格')+'</small>'+researchMarkup(j,s)+'<small>已核价 '+checked+'/15晚 · '+(['A','O','S'].includes(b.id)?'主线候选':'扩展住宿候选')+'</small><div class="actions"><a href="'+quoteUrl(j)+'" target="_blank" rel="noopener">住宿资料 / 查价 ↗</a><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(hotels[j][0]+', '+b.name+', Hokkaido Japan')+'" target="_blank" rel="noopener">酒店位置 ↗</a><button data-stay-quote="'+j+'" type="button">核价清单</button></div></div>';
- }).join('')+'<div class="actions"><button data-base-quote="'+b.id+'" type="button">核价此地区</button></div></article>').join('')||'<p>没有符合条件的住宿基地。</p>';
+ return '<div class="stay-hotel-row"><b>'+hotels[j][0]+'</b><small>'+(m?m.type+' · '+m.note:'原有核价候选，保留历史价格')+'</small>'+researchMarkup(j,s)+'<small>已核价 '+checked+'/15晚 · '+(['A','O','S'].includes(b.id)?'主线候选':'扩展住宿候选')+'</small><div class="actions"><a href="'+quoteUrl(j)+'" target="_blank" rel="noopener">住宿资料 / 查价 ↗</a><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(hotels[j][0]+', '+b.name+', Hokkaido Japan')+'" target="_blank" rel="noopener">酒店位置 ↗</a><button data-stay-quote="'+j+'" type="button">查看价格</button></div></div>';
+ }).join('')+'<div class="actions"><button data-base-quote="'+b.id+'" type="button">比较本区价格</button></div></article>').join('')||'<p>没有符合条件的住宿基地。</p>';
  document.querySelectorAll('[data-base-quote]').forEach(el=>el.onclick=()=>focusStayQuotes(el.dataset.baseQuote,'all'));
  document.querySelectorAll('[data-stay-quote]').forEach(el=>el.onclick=()=>{const j=Number(el.dataset.stayQuote);focusStayQuotes(hotels[j][1],String(j))});
 }
@@ -440,7 +440,7 @@ function focusStayQuotes(region,hotel){
  if(!selectedRegions.includes(region))return;
  $('stayRegion').value='all';$('stayType').value='all';syncHotelFilters();
  $('quoteRegion').value=region;syncHotelFilters();$('quoteHotel').value=hotel;
- $('quoteStatus').value='all';addToShortlist(hotel==='all'?scopedHotelIds():[Number(hotel)]);openQuoteDetails();
+ $('quoteDate').value='all';renderQuotes(settings());renderHotelHeat(settings());$('hotelHeatTitle').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderHotelHeat(s){
  const rows=quoteRows(s,true),js=[...new Set(rows.map(x=>x.j))].sort((a,b)=>a-b),dates=[...new Set(rows.map(x=>x.d))].sort((a,b)=>a-b),keys=new Set(rows.map(x=>quoteKey(x.d,x.j)));
